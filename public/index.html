@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#18392b">
+    <title>LAN File Drop</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <p class="eyebrow"><span aria-hidden="true">↗</span> LAN File Drop</p>
+        <h1>Move a file<br>across the room.</h1>
+        <p class="intro">Upload from one device. Open this same address on the other device and download it.</p>
+        <p class="private-link"><span aria-hidden="true">●</span> Available to devices on this Wi-Fi</p>
+      </header>
+
+      <main>
+        <section class="card upload-card" aria-labelledby="upload-title">
+          <div class="section-heading">
+            <div>
+              <p class="step">Step 1</p>
+              <h2 id="upload-title">Choose a file</h2>
+            </div>
+            <span class="device-note">Fire tablet</span>
+          </div>
+
+          <label class="file-picker" for="file-input">
+            <span class="picker-icon" aria-hidden="true">＋</span>
+            <span class="picker-copy">
+              <strong>Browse local storage</strong>
+              <span id="selection-summary">No file selected</span>
+            </span>
+          </label>
+          <input id="file-input" class="visually-hidden" type="file" multiple>
+
+          <button id="upload-button" class="primary-button" type="button" disabled>
+            Upload selected file<span aria-hidden="true"> →</span>
+          </button>
+
+          <div id="upload-progress" class="progress-panel" hidden>
+            <div class="progress-copy">
+              <span id="progress-label">Uploading…</span>
+              <span id="progress-percent">0%</span>
+            </div>
+            <progress id="progress-bar" max="100" value="0">0%</progress>
+          </div>
+          <p id="upload-message" class="message" role="status" aria-live="polite"></p>
+          <noscript><p class="message error">JavaScript must be enabled to upload a file.</p></noscript>
+        </section>
+
+        <section class="card files-card" aria-labelledby="files-title">
+          <div class="section-heading files-heading">
+            <div>
+              <p class="step">Step 2</p>
+              <h2 id="files-title">Download a file</h2>
+            </div>
+            <button id="refresh-button" class="quiet-button" type="button">Refresh</button>
+          </div>
+          <p class="files-help">On the iPad, refresh this list and tap Download.</p>
+          <div id="files-status" class="loading-state" role="status">Loading files…</div>
+          <ul id="file-list" class="file-list" aria-live="polite"></ul>
+        </section>
+      </main>
+
+      <footer>
+        <span class="status-dot" aria-hidden="true"></span>
+        The computer must stay awake and connected to this Wi-Fi.
+      </footer>
+    </div>
+  </body>
+</html>
